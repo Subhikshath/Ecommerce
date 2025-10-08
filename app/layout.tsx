@@ -6,6 +6,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/contexts/auth-context"
 import { CartProvider } from "@/contexts/cart-context"
 import { WishlistProvider } from "@/contexts/wishlist-context"
+import { ChatbotProvider } from "@/contexts/chatbot-context"
+import { Chatbot } from "@/components/ui/chatbot"
 import { Suspense } from "react"
 import "./globals.css"
 
@@ -26,7 +28,9 @@ export default function RootLayout({
         <Suspense fallback={<div>Loading...</div>}>
           <AuthProvider>
             <CartProvider>
-              <WishlistProvider>{children}</WishlistProvider>
+              <WishlistProvider>
+                <ChatbotProvider>{children}</ChatbotProvider>
+              </WishlistProvider>
             </CartProvider>
           </AuthProvider>
         </Suspense>

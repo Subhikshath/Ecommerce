@@ -12,6 +12,7 @@ import Image from "next/image"
 import { mockProducts } from "@/lib/products"
 import { useCart } from "@/contexts/cart-context"
 import { useWishlist } from "@/contexts/wishlist-context"
+import { ProductRecommendations } from "@/components/ui/product-recommendations"
 
 export default function ProductDetailPage() {
   const params = useParams()
@@ -178,9 +179,9 @@ export default function ProductDetailPage() {
 
             <div className="space-y-2">
               <div className="flex items-center space-x-4">
-                <span className="text-3xl font-bold">${product.price}</span>
+                <span className="text-3xl font-bold">{formatPrice(product.price)}</span>
                 {product.originalPrice && (
-                  <span className="text-xl text-muted-foreground line-through">${product.originalPrice}</span>
+                  <span className="text-xl text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
                 )}
                 {product.originalPrice && (
                   <Badge variant="destructive">

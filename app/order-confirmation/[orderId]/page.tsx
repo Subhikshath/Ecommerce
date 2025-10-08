@@ -114,7 +114,7 @@ export default function OrderConfirmationPage() {
                   </div>
                   <div>
                     <p className="font-medium mb-1">Total Amount</p>
-                    <p className="text-muted-foreground">${order.total.toFixed(2)}</p>
+                    <p className="text-muted-foreground">{formatPrice(order.total)}</p>
                   </div>
                   <div>
                     <p className="font-medium mb-1">Payment Method</p>

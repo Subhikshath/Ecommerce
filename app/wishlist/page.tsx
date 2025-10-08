@@ -9,6 +9,7 @@ import Image from "next/image"
 import { useWishlist } from "@/contexts/wishlist-context"
 import { useCart } from "@/contexts/cart-context"
 import { formatPrice } from "@/lib/utils"
+import { Product } from "@/lib/products"
 
 export default function WishlistPage() {
   const { items, removeFromWishlist } = useWishlist()
